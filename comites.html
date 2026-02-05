@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Comités Kick Off 2026</title>
+<style>
+@import url('https://fonts.cdnfonts.com/css/myriad-pro');
+
+body {
+  font-family: 'Myriad Pro', sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+h1 {
+  color: #b11217;
+  font-size: 50px;
+  margin-bottom: 40px;
+  text-align: center;
+  animation: titleAnim 1.2s ease;
+}
+
+@keyframes titleAnim {
+  0% { opacity: 0; transform: scale(0.5) rotate(-10deg);}
+  50% { opacity:1; transform: scale(1.2) rotate(5deg);}
+  100% { transform: scale(1) rotate(0deg);}
+}
+
+/* Contenedor de tarjetas */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Tarjeta */
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  border-radius: 15px;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front y back */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.card-front {
+  background: #b11217;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.card-back {
+  background: white;
+  color: #b11217;
+  transform: rotateY(180deg);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.card-back button {
+  margin-top: 15px;
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.card-back button:hover {
+  transform: scale(1.05);
+}
+
+/* Animación de entrada de tarjetas */
+.card {
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeUp 0.6s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<h1>Comités Kick Off 2026</h1>
+
+<div class="card-container" id="cardContainer"></div>
+
+<script>
+// Datos de los comités
+const comites = [
+  {nombre:"Comité de Asado", miembros:"Alan Pagoaga, Ever Bustillo, Raul Zuniga, Franklin Paredes, Marvin Vasquez", detalle:"Encargados de organizar y coordinar todo lo relacionado con el asado."},
+  {nombre:"Comité de Preparación (Chismol y Fruta)", miembros:"Bessy Ponce, Marilyn Izaguirre, Giselle Godoy, Michelle Ruiz", detalle:"Preparan las frutas y chismol."},
+  {nombre:"Comité de Cocina", miembros:"Josselyn Rivas, Allanis Lainez, Cinthia Cruz, Paola Lainez, Susy Maradiaga, Ana Giron", detalle:"Apoyo con utensilios de cocina y relacionado."},
+  {nombre:"Comité de Aseo", miembros:"Carlos Velaquez, Leonardo Moncada, Pedro Bustillo, Carlos Valladares", detalle:"Mantienen el orden y limpieza durante Kick Off."},
+  {nombre:"Comité de Juegos", miembros:"Mariel Medina, Okelyn Turcios, Elder Romero, Jonathan Mejia", detalle:"Organizan dinámicas y juegos recreativos para los asistentes."},
+  {nombre:"Comité de Servir", miembros:"Karla Tejeda, Aaby Erazo, Kevin Calix, Jose Maradiaga", detalle:"Encargados de servir comidas y bebidas durante el Kick Off."},
+  {nombre:"Comité de Partir Pastel", miembros:"Sandra Espinoza, Golda Torres", detalle:"Coordina el pastel y la actividad de compartirlo."}
+];
+
+// Generar tarjetas dinámicamente
+const container = document.getElementById("cardContainer");
+
+comites.forEach((comite,index)=>{
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.animationDelay = `${index*0.2}s`;
+
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="card-front">${comite.nombre}</div>
+      <div class="card-back">
+        <strong>Miembros:</strong> ${comite.miembros}<br>
+        <strong>Detalle:</strong> ${comite.detalle}<br>
+        <button onclick="compartirWhatsApp('${comite.nombre}','${comite.miembros}','${comite.detalle}')">Compartir WhatsApp</button>
+      </div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+// Función para compartir por WhatsApp
+function compartirWhatsApp(nombre, miembros, detalle){
+  const mensaje = `Comité: ${nombre}\nMiembros: ${miembros}\nDetalle: ${detalle}`;
+  const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
+  window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
